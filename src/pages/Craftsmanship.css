@@ -1,0 +1,203 @@
+.craft {
+  background: var(--cream);
+}
+
+.craft__hero {
+  padding-bottom: clamp(4rem, 7vw, 6rem);
+}
+
+.craft__hero-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.craft__hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  margin: 1rem 0 1.4rem;
+  line-height: 1.04;
+  max-width: 16ch;
+}
+
+.craft__hero p {
+  margin: 0;
+  color: var(--coffee);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 32rem;
+}
+
+.craft__hero-art {
+  aspect-ratio: 1;
+  max-width: 24rem;
+  margin: 0 auto;
+  filter: drop-shadow(0 30px 50px rgba(74, 44, 24, 0.25));
+  animation: spinSlow 60s linear infinite;
+}
+
+@keyframes spinSlow {
+  to { transform: rotate(360deg); }
+}
+
+/* PROCESS ---------------------------------------------------------------- */
+.process__steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 2.4rem;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 2.5rem;
+  align-items: start;
+  padding-bottom: 2.4rem;
+  border-bottom: 1px solid rgba(74, 44, 24, 0.1);
+}
+
+.step:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.step__n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4.5rem;
+  font-weight: 500;
+  color: var(--walnut);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.step__body h3 {
+  margin: 0 0 0.8rem;
+  font-size: 1.7rem;
+}
+
+.step__body p {
+  margin: 0;
+  color: var(--coffee);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  max-width: 44rem;
+}
+
+/* VALUES ---------------------------------------------------------------- */
+.values__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.6rem;
+}
+
+.value {
+  background: var(--cream);
+  padding: 2rem 1.6rem;
+  border-radius: 1.2rem;
+  border: 1px solid rgba(74, 44, 24, 0.08);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.value:hover {
+  transform: translateY(-4px);
+  border-color: rgba(74, 44, 24, 0.2);
+}
+
+.value__icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.75rem;
+  background: var(--cream-deep);
+  color: var(--walnut);
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.value h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
+}
+
+.value p {
+  margin: 0;
+  color: var(--coffee);
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+/* WORKSHOP -------------------------------------------------------------- */
+.workshop__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.workshop__copy h2 {
+  font-size: clamp(2rem, 4.4vw, 3.2rem);
+  margin: 0.6rem 0 1.4rem;
+  line-height: 1.05;
+}
+
+.workshop__copy p {
+  margin: 0 0 1.2rem;
+  color: var(--coffee);
+  line-height: 1.75;
+  font-size: 1.05rem;
+  max-width: 32rem;
+}
+
+.workshop__address {
+  font-style: italic;
+  color: var(--espresso) !important;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem !important;
+  margin-bottom: 2rem !important;
+}
+
+.workshop__art {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.workshop__panel {
+  position: absolute;
+  border-radius: 1.2rem;
+  box-shadow: 0 20px 40px rgba(74, 44, 24, 0.18);
+}
+
+.workshop__panel--1 {
+  inset: 0 25% 35% 0;
+  background: linear-gradient(135deg, #6e4325 0%, #3a2210 100%);
+}
+
+.workshop__panel--2 {
+  inset: 30% 0 12% 30%;
+  background: linear-gradient(135deg, #d6b07c 0%, #a07a4a 100%);
+}
+
+.workshop__panel--3 {
+  inset: 60% 50% 0 12%;
+  background: linear-gradient(135deg, #c98654 0%, #7a3c25 100%);
+}
+
+@media (max-width: 980px) {
+  .craft__hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .craft__hero-art { max-width: 18rem; }
+  .step { grid-template-columns: 5rem 1fr; gap: 1.4rem; }
+  .step__n { font-size: 3rem; }
+  .values__grid { grid-template-columns: 1fr 1fr; }
+  .workshop__inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .workshop__art { max-width: 22rem; }
+}
+
+@media (max-width: 540px) {
+  .step { grid-template-columns: 4rem 1fr; }
+  .step__n { font-size: 2.4rem; }
+  .values__grid { grid-template-columns: 1fr; }
+}

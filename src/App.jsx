@@ -1,28 +1,24 @@
+import { Routes, Route } from 'react-router-dom'
+import Navbar from './components/Navbar.jsx'
+import Footer from './components/Footer.jsx'
+import Home from './pages/Home.jsx'
+import Collection from './pages/Collection.jsx'
+import Craftsmanship from './pages/Craftsmanship.jsx'
+import Contact from './pages/Contact.jsx'
 import './App.css'
 
 function App() {
   return (
-    <main className="landing">
-      <div className="landing__content">
-        <p className="landing__eyebrow">CGS Furniture</p>
-        <h1>Coming soon..</h1>
-        <p className="landing__subtext">
-          Crafted comfort is on the way. Our new collection lands shortly.
-        </p>
-      </div>
-
-      <div className="chair-scene" aria-hidden="true">
-        <div className="chair">
-          <div className="chair__back" />
-          <div className="chair__seat" />
-          <div className="chair__leg chair__leg--left" />
-          <div className="chair__leg chair__leg--right" />
-          <div className="chair__support chair__support--left" />
-          <div className="chair__support chair__support--right" />
-        </div>
-        <div className="chair-shadow" />
-      </div>
-    </main>
+    <div className="app">
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/collection" element={<Collection />} />
+        <Route path="/craftsmanship" element={<Craftsmanship />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+      <Footer />
+    </div>
   )
 }
 

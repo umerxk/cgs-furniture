@@ -1,9 +1,27 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
 :root {
-  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --cream: #faf6ef;
+  --cream-deep: #f1e8d6;
+  --sand: #e8dac6;
+  --walnut: #6e4325;
+  --walnut-deep: #4a2c18;
+  --oak: #b8895a;
+  --terracotta: #c98654;
+  --espresso: #2c1d10;
+  --coffee: #5f4a37;
+  --moss: #6b7a4f;
+  --gold: #b08a4c;
+  --shadow: rgba(74, 44, 24, 0.12);
+  --shadow-deep: rgba(74, 44, 24, 0.28);
+
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  color: var(--espresso);
+  background: var(--cream);
 }
 
 *,
@@ -14,4 +32,104 @@
 
 body {
   margin: 0;
+  background: var(--cream);
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--espresso);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: min(72rem, 92vw);
+  margin: 0 auto;
+}
+
+.eyebrow {
+  letter-spacing: 0.4rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--walnut);
+  font-weight: 500;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.8rem;
+  background: var(--espresso);
+  color: var(--cream);
+  border-radius: 999px;
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.05em;
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 24px rgba(44, 29, 16, 0.18);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  background: var(--walnut);
+  box-shadow: 0 12px 28px rgba(44, 29, 16, 0.28);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--espresso);
+  border: 1px solid var(--walnut);
+  box-shadow: none;
+}
+
+.btn--ghost:hover {
+  background: var(--espresso);
+  color: var(--cream);
+}
+
+.section {
+  padding: clamp(4rem, 9vw, 7rem) 0;
+}
+
+.section--cream {
+  background: var(--cream-deep);
+}
+
+.section__head {
+  display: grid;
+  gap: 0.85rem;
+  margin-bottom: 3.5rem;
+  max-width: 38rem;
+}
+
+.section__head h2 {
+  font-size: clamp(2rem, 4.4vw, 3.2rem);
+  margin: 0;
+  line-height: 1.05;
+}
+
+.section__head p {
+  margin: 0;
+  color: var(--coffee);
+  font-size: 1.05rem;
+  line-height: 1.7;
 }
