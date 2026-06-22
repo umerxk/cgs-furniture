@@ -38,7 +38,6 @@ function Footer() {
           <a href="#" aria-label="Behance">Behance</a>
         </div>
       </div>
-
       <div className="footer__bottom container">
         <span>© {new Date().getFullYear()} CGS Furniture.</span>
         <span>Crafted with care · Built to last generations.</span>
