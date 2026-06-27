@@ -27,6 +27,12 @@
   color: var(--espresso);
 }
 
+.nav__logo {
+  height: 2.6rem;
+  width: auto;
+  display: block;
+}
+
 .nav__mark {
   display: grid;
   place-items: center;

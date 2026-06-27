@@ -1,24 +1,27 @@
 import { Link } from 'react-router-dom'
 import './Home.css'
 
-const featured = [
+const allImages = import.meta.glob('../assets/images/*.{jpg,png}', { eager: true })
+const getImg = (n, ext = 'jpg') => allImages[`../assets/images/${n}.${ext}`]?.default
+
+const sectors = [
   {
-    name: 'Aldwin Lounge Chair',
-    wood: 'American Walnut',
-    price: 'From AED 5,400',
+    name: 'Commercial Projects',
+    desc: 'Offices, corporate fit-outs, workstations, conference rooms, and executive interiors crafted to the highest specification.',
     tone: 'walnut',
+    imgNum: 6,
   },
   {
-    name: 'Hearth Dining Table',
-    wood: 'Reclaimed White Oak',
-    price: 'From AED 11,900',
+    name: 'Medical Projects',
+    desc: 'Durable, hygienic hospital and healthcare furniture designed to meet the demanding standards of medical environments.',
     tone: 'oak',
+    imgNum: 10,
   },
   {
-    name: 'Brookside Sideboard',
-    wood: 'Solid Cherry',
-    price: 'From AED 10,600',
+    name: 'Hospitality Projects',
+    desc: 'Hotel rooms, restaurants, and leisure facilities furnished with elegant, long-lasting solutions tailored to each property.',
     tone: 'cherry',
+    imgNum: 8,
   },
 ]
 
@@ -32,55 +35,45 @@ function Home() {
 
         <div className="container hero__inner">
           <div className="hero__copy">
-            <p className="eyebrow">Est. 2007 · Handmade in Dubai</p>
+            <p className="eyebrow">UAE-Based Manufacturer &amp; Supplier</p>
             <h1>
-              Wood that <em>remembers</em> the hands that shaped it.
+              Design. Build. <em>Challenge.</em>
             </h1>
             <p className="hero__lede">
-              CGS Furniture is a small workshop crafting heirloom-quality
-              tables, chairs, and storage from solid hardwood. Every joint is
-              cut by hand. Every grain is chosen on purpose.
+              C G S Furniture LLC is a leading manufacturer and supplier of premium
+              steel and wooden furniture for residential, commercial, hospitality,
+              educational, healthcare, and institutional sectors across the UAE and
+              the wider GCC region.
             </p>
             <div className="hero__actions">
               <Link to="/collection" className="btn">
-                Explore the Collection →
+                Our Services →
               </Link>
               <Link to="/craftsmanship" className="btn btn--ghost">
-                Our Craftsmanship
+                Manufacturing
               </Link>
             </div>
 
             <ul className="hero__stats">
               <li>
-                <strong>18+</strong>
-                <span>Years of craft</span>
+                <strong>6+</strong>
+                <span>Industry sectors</span>
               </li>
               <li>
-                <strong>120+</strong>
-                <span>Pieces a year</span>
+                <strong>4</strong>
+                <span>Production divisions</span>
               </li>
               <li>
-                <strong>100%</strong>
-                <span>Solid hardwood</span>
+                <strong>UAE &amp; GCC</strong>
+                <span>Market reach</span>
               </li>
             </ul>
           </div>
 
-          <div className="hero__art" aria-hidden="true">
-            <div className="hero__ring" />
-            <div className="chair-scene">
-              <div className="chair">
-                <div className="chair__back" />
-                <div className="chair__seat" />
-                <div className="chair__leg chair__leg--left" />
-                <div className="chair__leg chair__leg--right" />
-                <div className="chair__support chair__support--left" />
-                <div className="chair__support chair__support--right" />
-              </div>
-              <div className="chair-shadow" />
-            </div>
-            <span className="hero__tag hero__tag--top">Hand-cut joinery</span>
-            <span className="hero__tag hero__tag--bottom">Solid walnut · No veneer</span>
+          <div className="hero__art">
+            <img src={getImg(63)} alt="CGS Furniture project showcase" className="hero__img" />
+            <span className="hero__tag hero__tag--top">Steel &amp; Wood Manufacturing</span>
+            <span className="hero__tag hero__tag--bottom">Interior Fit-Out · Joinery · Design</span>
           </div>
         </div>
       </section>
@@ -88,27 +81,24 @@ function Home() {
       <section className="section featured">
         <div className="container">
           <div className="section__head">
-            <span className="eyebrow">Featured pieces</span>
-            <h2>A small, considered collection.</h2>
+            <span className="eyebrow">Project sectors</span>
+            <h2>Trusted across every sector.</h2>
             <p>
-              We don't release new pieces every season. Each design is
-              prototyped, lived with, and refined for years before it earns a
-              spot in the catalog.
+              From corporate headquarters to world-class hospitals and luxury hotels,
+              C G S Furniture delivers tailored furnishing solutions that meet the
+              unique demands of every environment.
             </p>
           </div>
 
           <div className="featured__grid">
-            {featured.map((item) => (
+            {sectors.map((item) => (
               <article className={`piece piece--${item.tone}`} key={item.name}>
-                <div className="piece__art" aria-hidden="true">
-                  {item.tone === 'walnut' && <ChairArt />}
-                  {item.tone === 'oak' && <TableArt />}
-                  {item.tone === 'cherry' && <SideboardArt />}
+                <div className="piece__art">
+                  <img src={getImg(item.imgNum)} alt={item.name} />
                 </div>
                 <div className="piece__meta">
                   <h3>{item.name}</h3>
-                  <p className="piece__wood">{item.wood}</p>
-                  <p className="piece__price">{item.price}</p>
+                  <p className="piece__wood">{item.desc}</p>
                 </div>
               </article>
             ))}
@@ -116,7 +106,7 @@ function Home() {
 
           <div className="featured__cta">
             <Link to="/collection" className="btn btn--ghost">
-              View full collection
+              View all services
             </Link>
           </div>
         </div>
@@ -125,28 +115,31 @@ function Home() {
       <section className="section section--cream story">
         <div className="container story__inner">
           <div className="story__copy">
-            <span className="eyebrow">Our philosophy</span>
-            <h2>Built once. Loved for generations.</h2>
+            <span className="eyebrow">Integrated manufacturing excellence</span>
+            <h2>One partner, end-to-end.</h2>
             <p>
-              We believe great furniture should feel like family. It should
-              gather scratches that turn into stories, polish where elbows have
-              rested, and a quiet warmth that only solid wood can offer.
+              Our strength lies in our ability to integrate every stage of the
+              furniture manufacturing process — from sourcing premium raw materials
+              to designing, manufacturing, and delivering high-quality solutions
+              that meet our clients' evolving needs.
             </p>
             <p>
-              Every CGS piece begins as a sketch on butcher paper and ends in a
-              home where it's meant to stay. No flat-pack. No particleboard.
-              No shortcuts.
+              This integrated approach enables us to maintain strict quality
+              standards, optimise production efficiency, and provide comprehensive
+              furnishing and interior solutions under one roof.
             </p>
             <Link to="/craftsmanship" className="btn">
-              How we work →
+              Our manufacturing →
             </Link>
           </div>
 
           <figure className="story__quote">
             <blockquote>
-              "The wood tells you how to cut it. We just listen carefully."
+              "We continuously invest in modern manufacturing techniques, quality
+              control systems, and skilled personnel to ensure that every product
+              reflects the highest standards of workmanship and performance."
             </blockquote>
-            <figcaption>— Khalid Al Saadi, Founder & Master Joiner</figcaption>
+            <figcaption>— Hannaan Yaaseen, Chief Executive Officer</figcaption>
           </figure>
         </div>
       </section>
@@ -154,34 +147,43 @@ function Home() {
       <section className="section materials">
         <div className="container">
           <div className="section__head">
-            <span className="eyebrow">Sourced honestly</span>
-            <h2>Wood we work with.</h2>
+            <span className="eyebrow">Production divisions</span>
+            <h2>Four specialised manufacturing sections.</h2>
             <p>
-              We import from FSC-certified mills across North America and
-              Europe — every board tracked from forest to our Al Quoz workshop.
+              C G S Furniture operates modern manufacturing facilities equipped
+              with advanced machinery and skilled craftsmen across four dedicated
+              production divisions.
             </p>
           </div>
 
           <div className="materials__grid">
             <article className="wood-card wood-card--walnut">
-              <div className="wood-card__swatch" />
-              <h3>American Walnut</h3>
-              <p>Deep chocolate tones with violet undertones. Ages to a soft caramel over decades.</p>
+              <div className="wood-card__swatch">
+                <img src={getImg(21)} alt="Laminate wood manufacturing" />
+              </div>
+              <h3>Laminate Wood Section</h3>
+              <p>Advanced panel cutting, CNC processing, edge banding, and boring for precision wooden furniture components.</p>
             </article>
             <article className="wood-card wood-card--oak">
-              <div className="wood-card__swatch" />
-              <h3>White Oak</h3>
-              <p>Pale and structural with prominent grain. Holds joinery and finish like nothing else.</p>
+              <div className="wood-card__swatch">
+                <img src={getImg(22)} alt="Aluminum section warehouse" />
+              </div>
+              <h3>Aluminum Section</h3>
+              <p>Dedicated aluminium fabrication for office partitions and interior applications with precision architectural finishing.</p>
             </article>
             <article className="wood-card wood-card--cherry">
-              <div className="wood-card__swatch" />
-              <h3>Black Cherry</h3>
-              <p>Pinkish blonde when fresh, ripening to a warm rust. Pieces grow more beautiful over time.</p>
+              <div className="wood-card__swatch">
+                <img src={getImg(23)} alt="Metal section warehouse" />
+              </div>
+              <h3>Metal Section</h3>
+              <p>High-quality iron and steel components enhancing structural strength, durability, and aesthetic value of finished products.</p>
             </article>
             <article className="wood-card wood-card--maple">
-              <div className="wood-card__swatch" />
-              <h3>Hard Maple</h3>
-              <p>Cream-white with a tight, even grain. Our choice for surfaces that need to take a beating.</p>
+              <div className="wood-card__swatch">
+                <img src={getImg(11)} alt="Solid wood doors" />
+              </div>
+              <h3>Solid Wood Section</h3>
+              <p>Premium doors, executive office furniture, and luxury interiors requiring superior craftsmanship and natural wood materials.</p>
             </article>
           </div>
         </div>
@@ -189,69 +191,14 @@ function Home() {
 
       <section className="cta">
         <div className="container cta__inner">
-          <h2>Commission a piece for your home.</h2>
-          <p>Tell us what you're imagining. We'll sketch it back within a week.</p>
+          <h2>Ready to start your project?</h2>
+          <p>Tell us your requirements and our team will respond promptly with a tailored solution.</p>
           <Link to="/contact" className="btn">
-            Start a conversation →
+            Get in touch →
           </Link>
         </div>
       </section>
     </main>
-  )
-}
-
-function ChairArt() {
-  return (
-    <svg viewBox="0 0 120 120" width="100%" height="100%">
-      <defs>
-        <linearGradient id="walnutG" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#7a4a2c" />
-          <stop offset="100%" stopColor="#3a2210" />
-        </linearGradient>
-      </defs>
-      <rect x="34" y="20" width="50" height="50" rx="6" fill="url(#walnutG)" />
-      <rect x="28" y="62" width="62" height="12" rx="3" fill="url(#walnutG)" />
-      <rect x="34" y="74" width="5" height="28" rx="2" fill="#3a2210" />
-      <rect x="79" y="74" width="5" height="28" rx="2" fill="#3a2210" />
-      <rect x="40" y="86" width="38" height="3" fill="#3a2210" />
-    </svg>
-  )
-}
-
-function TableArt() {
-  return (
-    <svg viewBox="0 0 120 120" width="100%" height="100%">
-      <defs>
-        <linearGradient id="oakG" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#d6b07c" />
-          <stop offset="100%" stopColor="#a07a4a" />
-        </linearGradient>
-      </defs>
-      <rect x="14" y="50" width="92" height="10" rx="3" fill="url(#oakG)" />
-      <rect x="22" y="60" width="6" height="42" rx="2" fill="#7a5a32" />
-      <rect x="92" y="60" width="6" height="42" rx="2" fill="#7a5a32" />
-      <rect x="22" y="98" width="76" height="4" rx="1.5" fill="#7a5a32" />
-    </svg>
-  )
-}
-
-function SideboardArt() {
-  return (
-    <svg viewBox="0 0 120 120" width="100%" height="100%">
-      <defs>
-        <linearGradient id="cherryG" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#b56a4f" />
-          <stop offset="100%" stopColor="#7a3c25" />
-        </linearGradient>
-      </defs>
-      <rect x="14" y="36" width="92" height="56" rx="4" fill="url(#cherryG)" />
-      <rect x="20" y="42" width="36" height="44" rx="2" fill="rgba(0,0,0,0.18)" />
-      <rect x="64" y="42" width="36" height="44" rx="2" fill="rgba(0,0,0,0.18)" />
-      <circle cx="38" cy="64" r="1.8" fill="#f3d6a0" />
-      <circle cx="82" cy="64" r="1.8" fill="#f3d6a0" />
-      <rect x="22" y="92" width="6" height="12" rx="2" fill="#5a2a18" />
-      <rect x="92" y="92" width="6" height="12" rx="2" fill="#5a2a18" />
-    </svg>
   )
 }
 
