@@ -5,7 +5,7 @@ const initial = {
   name: '',
   email: '',
   phone: '',
-  interest: 'commission',
+  interest: 'office',
   budget: '',
   message: '',
 }
@@ -54,10 +54,11 @@ function Contact() {
       <section className="page-hero contact__hero">
         <div className="container">
           <span className="eyebrow">Get in touch</span>
-          <h1>Let's make something that lasts.</h1>
+          <h1>Let's discuss your project.</h1>
           <p>
-            Tell us about the room, the people, and the piece. We'll reply
-            within two business days — usually with a sketch.
+            Tell us about your requirements — whether it's an office fit-out,
+            hospital furnishing, hotel interior, or custom joinery. Our team
+            will respond promptly with a tailored solution.
           </p>
         </div>
       </section>
@@ -73,28 +74,27 @@ function Contact() {
             </div>
 
             <div className="info-card">
-              <span className="eyebrow">Workshop</span>
+              <span className="eyebrow">Address</span>
               <p>
-                Warehouse 14, Street 8<br />
-                Al Quoz Industrial 1<br />
-                Dubai, UAE
+                Office No. 123, Building No. 101<br />
+                Malick Abdullah, Hor Al Anz<br />
+                Deira, Dubai, UAE
               </p>
-              <p className="info-card__hint">By appointment, Sat – Thu</p>
             </div>
 
             <div className="info-card">
               <span className="eyebrow">Phone</span>
-              <a href="tel:+97145551204" className="info-card__link">
-                +971 4 555 1204
+              <a href="tel:+971509805513" className="info-card__link">
+                +971 50 980 5513
               </a>
-              <p className="info-card__hint">Sun – Thu · 9:00 – 18:00 GST</p>
             </div>
 
             <div className="info-card info-card--accent">
-              <span className="eyebrow">Lead time</span>
+              <span className="eyebrow">Project services</span>
               <p>
-                Most pieces ship 8 – 14 weeks after a deposit. Custom
-                commissions, 12 – 20 weeks.
+                Budget planning, value optimisation, furniture assessment,
+                project coordination, manufacturing, delivery, and after-sales
+                support — all under one roof.
               </p>
             </div>
           </aside>
@@ -113,7 +113,7 @@ function Contact() {
                   type="text"
                   value={form.name}
                   onChange={update('name')}
-                  placeholder="Jane Greenwood"
+                  placeholder="Ahmed Al Rashidi"
                 />
                 {errors.name && <em>{errors.name}</em>}
               </label>
@@ -124,7 +124,7 @@ function Contact() {
                   type="email"
                   value={form.email}
                   onChange={update('email')}
-                  placeholder="jane@example.com"
+                  placeholder="ahmed@company.ae"
                 />
                 {errors.email && <em>{errors.email}</em>}
               </label>
@@ -137,18 +137,20 @@ function Contact() {
                   type="tel"
                   value={form.phone}
                   onChange={update('phone')}
-                  placeholder="(555) 123 4567"
+                  placeholder="+971 50 000 0000"
                 />
               </label>
 
               <label className="field">
                 <span>I'm interested in</span>
                 <select value={form.interest} onChange={update('interest')}>
-                  <option value="commission">A custom commission</option>
-                  <option value="catalog">A piece from the catalog</option>
-                  <option value="visit">Visiting the workshop</option>
-                  <option value="trade">Trade / interior design enquiry</option>
-                  <option value="other">Something else</option>
+                  <option value="office">Office furniture & fit-out</option>
+                  <option value="hospital">Hospital & medical furniture</option>
+                  <option value="hotel">Hotel & hospitality furniture</option>
+                  <option value="school">School & education furniture</option>
+                  <option value="home">Home & residential furniture</option>
+                  <option value="doors">Doors & joinery</option>
+                  <option value="other">Other enquiry</option>
                 </select>
               </label>
             </div>
@@ -159,17 +161,17 @@ function Contact() {
                 type="text"
                 value={form.budget}
                 onChange={update('budget')}
-                placeholder="AED 8,000 – AED 20,000"
+                placeholder="AED 50,000 – AED 200,000"
               />
             </label>
 
             <label className={errors.message ? 'field field--error' : 'field'}>
-              <span>What can we make for you?</span>
+              <span>Tell us about your project</span>
               <textarea
                 rows="6"
                 value={form.message}
                 onChange={update('message')}
-                placeholder="Tell us about the space, the dimensions you're working with, the wood you love, the people who'll use the piece..."
+                placeholder="Describe your project — the space, quantity, specifications, timeline, and any specific requirements..."
               />
               {errors.message && <em>{errors.message}</em>}
             </label>
@@ -196,20 +198,20 @@ function Contact() {
 
           <div className="faq__grid">
             <article>
-              <h3>Do you ship internationally?</h3>
-              <p>Yes — across the GCC, the wider Middle East, the UK, and the EU. We crate every piece in-house at our Al Quoz workshop.</p>
+              <h3>Do you serve projects across the UAE?</h3>
+              <p>Yes — we serve residential, commercial, hospitality, educational, healthcare, and institutional projects throughout the UAE and the wider GCC region.</p>
             </article>
             <article>
-              <h3>Can I see the wood before you build?</h3>
-              <p>Absolutely. We send photos of the actual boards and grain layout before any cut is made.</p>
+              <h3>Can you handle large-scale projects?</h3>
+              <p>Absolutely. Our modern manufacturing facilities and four production divisions are capable of delivering both standard and customised furniture solutions for projects of any scale.</p>
             </article>
             <article>
-              <h3>What's the deposit?</h3>
-              <p>50% to begin, 50% before shipping. Custom commissions begin with a paid design phase.</p>
+              <h3>Do you provide installation services?</h3>
+              <p>Yes. We offer full logistics and installation services, including full truckload shipments and on-site installation across various locations.</p>
             </article>
             <article>
-              <h3>Do you offer repairs?</h3>
-              <p>Always. CGS pieces are designed to be refinished and repaired — never thrown away.</p>
+              <h3>Do you offer after-sales support?</h3>
+              <p>Always. We provide ongoing customer support, maintenance guidance, and responsive service to ensure long-term product performance and satisfaction.</p>
             </article>
           </div>
         </div>

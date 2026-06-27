@@ -6,10 +6,11 @@ function Footer() {
     <footer className="footer">
       <div className="container footer__inner">
         <div className="footer__brand">
-          <h3>CGS Furniture</h3>
+          <h3>C G S Furniture LLC</h3>
           <p>
-            Heirloom-quality wood furniture, made by hand for rooms that
-            outlast trends.
+            Leading UAE-based manufacturer and supplier of premium steel and
+            wooden furniture for commercial, hospitality, medical, and
+            residential sectors.
           </p>
           <a href="mailto:info@cgsfurniture.com" className="footer__email">
             info@cgsfurniture.com
@@ -19,29 +20,33 @@ function Footer() {
         <div className="footer__col">
           <h4>Explore</h4>
           <Link to="/">Home</Link>
-          <Link to="/collection">Collection</Link>
-          <Link to="/craftsmanship">Craftsmanship</Link>
+          <Link to="/collection">Services</Link>
+          <Link to="/craftsmanship">Manufacturing</Link>
+          <Link to="/projects">Projects</Link>
           <Link to="/contact">Contact</Link>
         </div>
 
         <div className="footer__col">
-          <h4>Studio</h4>
-          <span>Mon — Fri · 9:00 — 18:00</span>
-          <span>Sat · By appointment</span>
-          <span>Sun · Closed</span>
+          <h4>Address</h4>
+          <span>Office No. 123, Building No. 101</span>
+          <span>Malick Abdullah, Hor Al Anz</span>
+          <span>Deira, Dubai, UAE</span>
+          <a href="tel:+971509805513" style={{ marginTop: '0.5rem', display: 'block' }}>+971 50 980 5513</a>
         </div>
 
         <div className="footer__col">
-          <h4>Follow</h4>
-          <a href="#" aria-label="Instagram">Instagram</a>
-          <a href="#" aria-label="Pinterest">Pinterest</a>
-          <a href="#" aria-label="Behance">Behance</a>
+          <h4>Services</h4>
+          <span>Office Furniture</span>
+          <span>Hotel & Hospitality</span>
+          <span>Hospital Furniture</span>
+          <span>Interior Fit-Out</span>
+          <span>Joinery & Doors</span>
         </div>
       </div>
 
       <div className="footer__bottom container">
-        <span>© {new Date().getFullYear()} CGS Furniture.</span>
-        <span>Crafted with care · Built to last generations.</span>
+        <span>© C G S Furniture LLC. All rights reserved.</span>
+        <span>Design. Build. Challenge.</span>
       </div>
     </footer>
   )

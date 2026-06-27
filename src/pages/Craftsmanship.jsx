@@ -1,101 +1,142 @@
 import { Link } from 'react-router-dom'
 import './Craftsmanship.css'
 
+const allImages = import.meta.glob('../assets/images/*.{jpg,png}', { eager: true })
+const getImg = (n, ext = 'jpg') => allImages[`../assets/images/${n}.${ext}`]?.default
+
 const steps = [
   {
     n: '01',
-    title: 'Choosing the timber',
-    body: 'Every board is hand-picked at the mill before it ships to Dubai. We pass on more wood than we accept — only logs with quiet figure, tight grain, and honest provenance make it through Jebel Ali with us.',
+    title: 'Laminate Wood Section',
+    body: 'Advanced horizontal beam saws for precise panel cutting, CNC machinery for complex wooden components, and high-quality PVC and veneer edge banding to give cabinets a refined, moisture-resistant finish.',
   },
   {
     n: '02',
-    title: 'Drying the right way',
-    body: 'Boards rest in our climate-controlled warehouse for 18–24 months — critical in a desert climate. Slow drying prevents the cupping, splitting, and movement that haunts mass-produced furniture.',
+    title: 'Aluminum Section',
+    body: 'A dedicated aluminium division for office partitions and interior applications, equipped with specialised machinery to handle all stages of aluminium fabrication — ensuring precision, strength, and modern architectural finishing.',
   },
   {
     n: '03',
-    title: 'Cutting joints by hand',
-    body: 'Mortise and tenon. Dovetail. Bridle joints. We cut them with mallet and chisel, the same way joiners did three hundred years ago. No screws. No staples. No glue holding things together that shouldn\'t need glue.',
+    title: 'Metal Section',
+    body: 'The metal division plays a key role in completing furniture manufacturing, particularly for office systems. We use high-quality iron components in various sizes and designs to enhance structural strength, durability, and aesthetic value.',
   },
   {
     n: '04',
-    title: 'Finishing with oil & wax',
-    body: 'Pieces leave with a hand-rubbed finish of pure tung oil and beeswax. The grain stays open and breathable. The wood keeps moving, breathing, and aging — like wood is supposed to.',
+    title: 'Solid Wood Section',
+    body: 'Our solid wood facility handles high-end and large-scale projects — premium doors, executive office furniture, and finishing works requiring natural wood materials with superior craftsmanship and elegant finishing for luxury interiors.',
   },
+]
+
+const innovationItems = [
+  {
+    img: 12,
+    title: 'Auditorium & Lecture Seating',
+    body: 'Ergonomic, high-density seating solutions for auditoriums, lecture halls, and conference venues — combining comfort, durability, and efficient space utilisation.',
+  },
+  {
+    img: 13,
+    title: 'Office Meeting Pods',
+    body: 'Modular acoustic meeting pods designed for modern open-plan offices, providing privacy and focus without permanent construction. Available in multiple configurations.',
+  },
+  {
+    img: 15,
+    title: 'Modular Office Cabins',
+    body: 'Self-contained modular workspace units that can be rapidly deployed and reconfigured to match evolving business needs — ideal for growing organisations.',
+  },
+]
+
+const materials = [
+  {
+    img: 18,
+    title: 'Wood & Laminate Finishes',
+    body: 'A wide selection of high-pressure laminates, veneer finishes, and MDF cores sourced from certified suppliers. Available in hundreds of textures, grains, and colour tones.',
+  },
+  {
+    img: 19,
+    title: 'Edge Banding & Colour Options',
+    body: 'Precision PVC and ABS edge banding applied by automated machinery for seamless, durable joins. Our range covers standard woodgrains, solid colours, and premium metallic finishes.',
+  },
+  {
+    img: 20,
+    title: 'Upholstery & Fabric Options',
+    body: 'Genuine and synthetic leather, commercial-grade fabrics, and high-resilience foam selected for performance and longevity — suitable for hospitality, healthcare, and office applications.',
+  },
+]
+
+const hsePoints = [
+  'Full compliance with UAE Federal Law No. 8 on Labour and all applicable health, safety, and environmental regulations.',
+  'Provision of appropriate Personal Protective Equipment (PPE) to all workers at all times on the factory floor.',
+  'Regular safety training, toolbox talks, and emergency response drills for all production staff.',
+  'Proactive near-miss reporting, incident investigation, and corrective action systems to prevent recurrence.',
+  'Zero-incident workplace target supported by scheduled safety inspections and third-party audits.',
+  'Clear emergency evacuation procedures, fire safety systems, and first-aid facilities on-site.',
+]
+
+const envPoints = [
+  'Compliance with UAE Environmental Agency regulations and applicable international environmental standards.',
+  'Responsible sourcing of raw materials from verified suppliers with documented sustainability practices.',
+  'Systematic reduction of waste generation through lean manufacturing principles and efficient material use.',
+  'Segregation and recycling of wood offcuts, metal scrap, cardboard, and plastic packaging on-site.',
+  'Controlled use and safe disposal of adhesives, coatings, and chemical products in line with MSDS guidelines.',
+  'Ongoing commitment to reducing energy and water consumption across all production activities.',
 ]
 
 const values = [
   {
     icon: 'tree',
-    title: 'Sourced honestly',
-    body: 'FSC-certified hardwood, imported from sustainably managed mills in North America and Europe.',
+    title: 'Quality assurance',
+    body: 'Strict quality control systems at every stage of manufacturing, from material sourcing through to final delivery.',
   },
   {
     icon: 'hand',
-    title: 'Made by hand',
-    body: 'No CNC. No factory line. Two joiners per piece, start to finish.',
+    title: 'Skilled craftsmen',
+    body: 'Experienced professionals operating modern machinery and applying skilled workmanship across all production divisions.',
   },
   {
     icon: 'shield',
-    title: 'Built to outlast',
-    body: 'Lifetime structural warranty. Pieces designed to be repaired, not replaced.',
+    title: 'HSE compliance',
+    body: 'Full compliance with UAE health, safety, and environmental laws, with zero-incident targets and proactive risk management.',
   },
   {
     icon: 'leaf',
-    title: 'Finished cleanly',
-    body: 'Plant-based oils and waxes. No polyurethane, no VOCs, no synthetic stains.',
+    title: 'Environmental responsibility',
+    body: 'Committed to minimising environmental impact through responsible resource management, recycling, and sustainable practices.',
   },
 ]
 
 function Craftsmanship() {
   return (
     <main className="craft">
+      {/* HERO */}
       <section className="page-hero craft__hero">
         <div className="container craft__hero-inner">
           <div>
-            <span className="eyebrow">Craftsmanship</span>
-            <h1>Slow wood, sharp tools, steady hands.</h1>
+            <span className="eyebrow">Manufacturing</span>
+            <h1>Modern facilities, skilled hands, precise results.</h1>
             <p>
-              We're a workshop of seven joiners working out of a converted
-              warehouse in Al Quoz. We make about a hundred pieces a year.
-              We are in no hurry.
+              C G S Furniture LLC operates modern manufacturing facilities
+              dedicated to the production of high-quality steel and wooden
+              furniture, supported by skilled craftsmen, advanced machinery,
+              and efficient production processes.
             </p>
           </div>
 
-          <div className="craft__hero-art" aria-hidden="true">
-            <svg viewBox="0 0 200 200" width="100%" height="100%">
-              <defs>
-                <radialGradient id="ringG" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stopColor="#e8c896" />
-                  <stop offset="100%" stopColor="#7a4a2c" />
-                </radialGradient>
-              </defs>
-              <circle cx="100" cy="100" r="92" fill="url(#ringG)" />
-              {[80, 70, 58, 46, 32, 18].map((r, i) => (
-                <circle
-                  key={r}
-                  cx="100"
-                  cy="100"
-                  r={r}
-                  fill="none"
-                  stroke="rgba(58, 32, 14, 0.35)"
-                  strokeWidth={i % 2 ? 0.6 : 1.2}
-                />
-              ))}
-              <circle cx="100" cy="100" r="6" fill="#3a2210" />
-            </svg>
+          <div className="craft__hero-art">
+            <img src={getImg(21)} alt="CGS Furniture manufacturing facility" />
           </div>
         </div>
       </section>
 
+      {/* PRODUCTION DIVISIONS */}
       <section className="section process">
         <div className="container">
           <div className="section__head">
-            <span className="eyebrow">From log to living room</span>
-            <h2>How a CGS piece is made.</h2>
+            <span className="eyebrow">Production divisions</span>
+            <h2>Four specialised manufacturing sections.</h2>
             <p>
-              Every chair takes four to six weeks. Every dining table closer to
-              ten. Here is what those weeks look like.
+              Our manufacturing capabilities enable us to complete projects of
+              various sizes while ensuring customer satisfaction, durability,
+              and superior workmanship.
             </p>
           </div>
 
@@ -113,11 +154,70 @@ function Craftsmanship() {
         </div>
       </section>
 
+      {/* INNOVATION */}
+      <section className="section section--cream innovation">
+        <div className="container">
+          <div className="section__head">
+            <span className="eyebrow">Innovation</span>
+            <h2>Forward-thinking furniture solutions.</h2>
+            <p>
+              Beyond standard furniture, CGS designs and manufactures innovative
+              modular, acoustic, and specialty products for modern commercial and
+              institutional environments — solutions that adapt as your business evolves.
+            </p>
+          </div>
+
+          <div className="inno__grid">
+            {innovationItems.map((item) => (
+              <article className="inno-card" key={item.title}>
+                <div className="inno-card__img">
+                  <img src={getImg(item.img)} alt={item.title} loading="lazy" />
+                </div>
+                <div className="inno-card__body">
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* MATERIALS */}
+      <section className="section mats">
+        <div className="container">
+          <div className="section__head">
+            <span className="eyebrow">Materials &amp; quality</span>
+            <h2>Premium materials, meticulous selection.</h2>
+            <p>
+              Every product begins with carefully sourced raw materials. We maintain
+              extensive stocks of wood laminates, aluminium profiles, steel components,
+              and upholstery fabrics — allowing us to match any specification or finish.
+            </p>
+          </div>
+
+          <div className="mats__grid">
+            {materials.map((m) => (
+              <article className="mat-card" key={m.title}>
+                <div className="mat-card__img">
+                  <img src={getImg(m.img)} alt={m.title} loading="lazy" />
+                </div>
+                <div className="mat-card__body">
+                  <h3>{m.title}</h3>
+                  <p>{m.body}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* OUR COMMITMENTS */}
       <section className="section section--cream values">
         <div className="container">
           <div className="section__head">
-            <span className="eyebrow">What we stand on</span>
-            <h2>Four promises we keep.</h2>
+            <span className="eyebrow">Our commitments</span>
+            <h2>What we stand for.</h2>
           </div>
 
           <div className="values__grid">
@@ -134,28 +234,85 @@ function Craftsmanship() {
         </div>
       </section>
 
+      {/* HSE POLICY */}
+      <section className="section hse">
+        <div className="container hse__inner">
+          <div className="hse__copy">
+            <span className="eyebrow">Health, Safety &amp; Environment</span>
+            <h2>Safety first. Always.</h2>
+            <p>
+              C G S Furniture LLC is fully committed to maintaining the highest
+              standards of health, safety, and environmental responsibility across
+              all operations. We comply with UAE Federal Law and all applicable
+              regulations, holding ourselves accountable to zero-incident targets
+              and continuous improvement in HSE performance.
+            </p>
+            <ul className="policy__list">
+              {hsePoints.map((pt) => (
+                <li key={pt}>{pt}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="hse__img">
+            <img src={getImg(4)} alt="HSE — Personal Protective Equipment on site" />
+          </div>
+        </div>
+      </section>
+
+      {/* ENVIRONMENTAL POLICY */}
+      <section className="section section--cream env">
+        <div className="container env__inner">
+          <div className="env__img">
+            <img src={getImg(5)} alt="Environmental responsibility — premium quality materials" />
+          </div>
+          <div className="env__copy">
+            <span className="eyebrow">Environmental policy</span>
+            <h2>Built with the future in mind.</h2>
+            <p>
+              We recognise that responsible manufacturing extends beyond the
+              factory floor. C G S Furniture actively works to minimise its
+              environmental footprint through material efficiency, waste reduction,
+              and responsible procurement practices aligned with UAE environmental law.
+            </p>
+            <ul className="policy__list">
+              {envPoints.map((pt) => (
+                <li key={pt}>{pt}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* FACILITY */}
       <section className="section workshop">
         <div className="container workshop__inner">
           <div className="workshop__copy">
-            <span className="eyebrow">Visit the workshop</span>
-            <h2>Al Quoz, Dubai.</h2>
+            <span className="eyebrow">Our facility</span>
+            <h2>Hor Al Anz, Deira, Dubai.</h2>
             <p>
-              The warehouse is open by appointment Saturday through Thursday.
-              Come walk through the wood library, see pieces in progress, and
-              meet the people making them.
+              Our warehouse and manufacturing facility are designed to support
+              a smooth and efficient supply chain, ensuring continuous flow of
+              materials throughout the production process — built for efficiency,
+              safety, and quality control.
             </p>
             <p className="workshop__address">
-              Warehouse 14, Street 8<br />
-              Al Quoz Industrial 1<br />
-              Dubai, United Arab Emirates
+              Office No. 123, Building No. 101<br />
+              Malick Abdullah, Hor Al Anz<br />
+              Deira, Dubai, United Arab Emirates
             </p>
-            <Link to="/contact" className="btn">Book a visit →</Link>
+            <Link to="/contact" className="btn">Get in touch →</Link>
           </div>
 
-          <div className="workshop__art" aria-hidden="true">
-            <div className="workshop__panel workshop__panel--1" />
-            <div className="workshop__panel workshop__panel--2" />
-            <div className="workshop__panel workshop__panel--3" />
+          <div className="workshop__art">
+            <div className="workshop__panel workshop__panel--1">
+              <img src={getImg(22)} alt="Wood panel warehouse storage" />
+            </div>
+            <div className="workshop__panel workshop__panel--2">
+              <img src={getImg(23)} alt="Timber warehouse" />
+            </div>
+            <div className="workshop__panel workshop__panel--3">
+              <img src={getImg(24)} alt="Furniture logistics" />
+            </div>
           </div>
         </div>
       </section>
